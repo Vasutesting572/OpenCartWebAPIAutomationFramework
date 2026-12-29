@@ -1,4 +1,8 @@
 
+# IDE folders
+.vscode/
+.idea/
+
 # Playwright
 node_modules/
 /test-results/
