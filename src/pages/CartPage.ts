@@ -1,4 +1,11 @@
+import { Locator } from '@playwright/test';
+
 export class CartPage{
-    x = 100;
-    username='Cart';
+    // private locators
+    private readonly logoutLink : Locator;
+
+    //action
+    async isLogoutLinkExist() : Promise<boolean>{
+        return await this.logoutLink.isVisible();
+    }
 }
