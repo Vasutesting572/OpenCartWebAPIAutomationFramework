@@ -19,7 +19,18 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   // reporter: 'html',
-  reporter: [
+  reporter: process.env.CI ?
+  [
+    ['list'],
+    ['html', {outputFolder: "reports/html-report", open:"never"}],
+    ["allure-playwright",{
+      outputFolder: "allure-results",
+      suiteTitle: true,
+    }],
+    ['reporting-labs', reportingLabs]
+  ]
+  :
+  [
     ['list'],
     ['html', {outputFolder: "reports/html-report", open:"never"}],
     ["allure-playwright",{
@@ -32,7 +43,8 @@ export default defineConfig({
   use: {
     // baseURL: 'https://naveenautomationlabs.com/',
       baseURL: process.env.BASE_URL,
-    headless:true,
+    // headless:true,
+    headless : !process.env.CI ? false :true,
     trace: 'on-first-retry',
     screenshot:'on',
     video:'on'

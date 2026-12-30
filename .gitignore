@@ -17,6 +17,7 @@ node_modules/
 
 # env files (confidentials)
 config/.env.*
+!config/.env.example
 
 #build
 dist/
@@ -32,3 +33,4 @@ ZDDT.md
 ZGithub.md
 Zhelp.md
 ZReporting.md
+ZGtihubActions.md
