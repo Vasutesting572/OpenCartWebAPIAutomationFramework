@@ -39,18 +39,18 @@ test('Verify the Product Information/Data', async ({homePage, searchResultsPage,
     // await page.pause();
 })
 //common featurest test :
-test('App logo exists on Login Page', async ({basePage})=>{
+test('App logo exists on Product Page', async ({basePage})=>{
     expect(await basePage.isLogoVisible()).toBeTruthy();
 })
 
-test('Search box exists on Login Page', async ({basePage})=>{
+test('Search box exists on Product Page', async ({basePage})=>{
     expect(await basePage.isSearchBoxVisible()).toBeTruthy();
 })
 
-test('Cart exists on Login Page', async ({basePage})=>{
+test('Cart exists on Product Page', async ({basePage})=>{
     expect(await basePage.isCartButtonVisible()).toBeTruthy();
 })
 
-test('Footers exists on Login Page', async ({basePage})=>{
+test('Footers exists on Product Page', async ({basePage})=>{
     expect(await basePage.getPageFootersCount()).toBe(16);
 })

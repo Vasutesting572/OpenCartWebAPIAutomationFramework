@@ -6,7 +6,7 @@ test.beforeEach(async ({loginPage}) =>{
 
     loginPage.gotoLoginPage();
     // await loginPage.doLogin('vasutesting572@gmail.com', 'Play@123');
-     await loginPage.doLogin(process.env.APP_USERNAME, process.env.APP_PASSWORD);
+     await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     
 })
 
@@ -33,18 +33,18 @@ test('home page headers exist test', async ({homePage}) =>{
 });
 
 //common featurest test :
-test('App logo exists on Login Page', async ({basePage})=>{
+test('App logo exists on Home Page', async ({basePage})=>{
     expect(await basePage.isLogoVisible()).toBeTruthy();
 })
 
-test('Search box exists on Login Page', async ({basePage})=>{
+test('Search box exists on Home Page', async ({basePage})=>{
     expect(await basePage.isSearchBoxVisible()).toBeTruthy();
 })
 
-test('Cart exists on Login Page', async ({basePage})=>{
+test('Cart exists on Home Page', async ({basePage})=>{
     expect(await basePage.isCartButtonVisible()).toBeTruthy();
 })
 
-test('Footers exists on Login Page', async ({basePage})=>{
+test('Footers exists on Home Page', async ({basePage})=>{
     expect(await basePage.getPageFootersCount()).toBe(16);
 })

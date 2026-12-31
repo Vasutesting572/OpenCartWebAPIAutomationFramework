@@ -22,42 +22,60 @@ export class BasePage{
         this.footerLinks = page.locator('footer a');
     }
 
-    // App Common Featurs / actions : footer links, logo, search
+  //App common features/actions: footer, logo, search
 
-    async isLogoVisible() : Promise<boolean>{
-        return this.logo.isVisible();
-    }
-     async isSearchBoxVisible() : Promise<boolean>{
-        return this.searchBox.isVisible();
-    }
-     async isCuurrencyVisible() : Promise<boolean>{
-        return this.currency.isVisible();
-    }
-     async isCartButtonVisible() : Promise<boolean>{
-        return this.cartButton.isVisible();
-    }
-    async getPageFootersCount() : Promise<number>{
-       return this.footerLinks.count();
+    async isLogoVisible(): Promise<boolean> {
+        await this.logo.waitFor({ state: 'visible' });
+        return await this.logo.isVisible();
     }
 
-    async getPageFooters(): Promise<string[]>{
-       return await this.footerLinks.allInnerTexts();
+    async isSearchBoxVisible(): Promise<boolean> {
+        await this.searchBox.waitFor({ state: 'visible' });
+        return await this.searchBox.isVisible();
     }
 
-    // Page level generic methods
-    async getPageTitle() : Promise<string>{
+    async isCurrencyVisible(): Promise<boolean> {
+        await this.currency.waitFor({ state: 'visible' });
+        return await this.currency.isVisible();
+    }
+
+    async isCartButtonVisible(): Promise<boolean> {
+        await this.cartButton.first().waitFor({ state: 'visible' });
+        return await this.cartButton.first().isVisible();
+    }
+
+    async getPageFootersCount(): Promise<number> {
+        await this.footerLinks.first().waitFor({ state: 'visible' });
+        return await this.footerLinks.count();
+    }
+
+    async getPageFooters(): Promise<string[]> {
+        await this.footerLinks.waitFor({ state: 'visible' });
+        return await this.footerLinks.allInnerTexts();
+    }
+
+
+    //page level generic methods:
+    async getPageTitle(): Promise<string> {
         return await this.page.title();
     }
-     getPageCurrentURL() : string{
-        return  this.page.url();
+
+
+    getPageCurrenURL(): string {
+        return this.page.url();
     }
-    async waitForPageLoad() : Promise<void>{
+
+
+    async waitForPageLoad() {
         await this.page.waitForLoadState('load');
     }
-    async takeScreenshot(name:string){
+
+    async takeScreenshot(name: string) {
         return await this.page.screenshot({
-            fullPage:true,
-            path : `reports/screenshot/${name}.png`
-        });
+            fullPage: true,
+            path: `reports/screenshot/${name}.png`
+        })
     }
+
+
 }

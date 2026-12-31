@@ -2,7 +2,7 @@ import { test, expect, request, APIResponse } from "@playwright/test";
 
 let AUTH_TOKEN = {
   Authorization:
-    "gorest_sJkRV96ME8UBWK2ev6vLFF80iKuhGPU4eAjz44tymBT3HS0NB",
+    "gorest_FbCR5NBz4MecLrBFXY5qr4686yBNR0wsWqkvHzJH1Xc0IwIqT",
 };
 test("get all users GET api test", async ({ request }) => {
   let response : APIResponse = await request.get("https://gorest.co.in/public/v2/users", {
@@ -49,8 +49,8 @@ test("get a specicific users GET api test", async ({ request }) => {
 test("update a user PUT api test", async ({ request }) => {
       // user javascript object
         let userData = {
-            name:  "srinivas",
-            email: "srinivas@user2.com",
+            name:  "vvsrinivas99",
+            email: "vvsrinivas@user99.com",
             gender: "male",
             status: "inactive"
         }
@@ -69,7 +69,7 @@ test("update a user PUT api test", async ({ request }) => {
 test("update a user PATCH api test", async ({ request }) => {
       // user javascript object
         let userData = {
-            name:  "srinivasa",
+            name:  "vvsrinivas99",
             status: "active"
         }
         // JS Object --------->  JSON Object (serialization)
