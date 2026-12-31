@@ -1,0 +1,16 @@
+
+name: Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-slim
+
+    steps:
+      - name: Verify runner
+        run: echo "GitHub runner is working!"
+
+      - name: Check Ubuntu
+        run: uname -a
