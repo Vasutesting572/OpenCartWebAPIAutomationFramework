@@ -126,7 +126,7 @@ jobs:
           npx playwright test --project=chromium --grep @smoke
         env:
           ENV: dev
-          APP_BASE_URL: ${{ secrets.BASE_URL }}
+          BASE_URL: ${{ secrets.BASE_URL }}
           APP_USERNAME: ${{ secrets.USERNAME }}
           APP_PASSWORD: ${{ secrets.PASSWORD }}
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
