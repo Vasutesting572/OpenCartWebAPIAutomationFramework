@@ -6,7 +6,7 @@ import dotenv from 'dotenv'
 // Env=qa npx playwright test (Selenium : mvn clean install -Denv="qa")
 const ENV = process.env.ENV || "qa";
 console.log(`Running tests on environemnts : ${ENV} `);
- dotenv.config({path : `config/.env.${ENV}`});
+dotenv.config({path : `config/.env.${ENV}`});
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */

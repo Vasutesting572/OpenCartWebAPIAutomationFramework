@@ -6,6 +6,13 @@ test.beforeEach(async ({loginPage}) =>{
 
     await loginPage.gotoLoginPage();
     // await loginPage.doLogin('vasutesting572@gmail.com', 'Play@123');
+    const username = process.env.APP_USERNAME;
+    const password = process.env.APP_PASSWORD;
+
+    if (!username || !password) {
+        throw new Error('Login credentials are missing');
+    }
+
      await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     
 })
