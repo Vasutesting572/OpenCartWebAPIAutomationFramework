@@ -4,7 +4,7 @@ import {test, expect} from '../src/fixtures/pagefixtures'
 
 test.beforeEach(async ({loginPage}) =>{
 
-    loginPage.gotoLoginPage();
+    await loginPage.gotoLoginPage();
     // await loginPage.doLogin('vasutesting572@gmail.com', 'Play@123');
      await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     
