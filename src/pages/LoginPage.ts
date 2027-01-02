@@ -23,7 +23,11 @@ export class LoginPage extends BasePage{
 
     // 3. public page actions(methods) : Encapsulation
     async gotoLoginPage(): Promise<void>{
-        await this.page.goto('opencart/index.php?route=account/login');
+        await this.page.goto('opencart/index.php?route=account/login', {
+        waitUntil: 'domcontentloaded'
+    });
+
+    await this.emailId.waitFor({ state: 'visible' });
     }
     
     // async getLoginPageTitle():Promise<String>{
@@ -34,15 +38,32 @@ export class LoginPage extends BasePage{
         return await this.forgottenPasswordLink.isVisible();
     }
 
-    async doLogin(username:string, password:string) : Promise<void>{
-        console.log(`App User credentials : ${username} - ${password}`);
-        await this.page.waitForTimeout(3000);
-        await this.emailId.fill(username, { timeout: 2000 });
-        await this.password.fill(password, { timeout: 2000 });
-         await this.page.waitForTimeout(200)
-        await this.loginBtn.click();    
-         await this.page.waitForTimeout(2000);
+    // async doLogin(username:string, password:string) : Promise<void>{
+    //     console.log(`App User credentials : ${username} - ${password}`);
+    //     await this.page.waitForTimeout(3000);
+    //     await this.emailId.fill(username, { timeout: 2000 });
+    //     await this.password.fill(password, { timeout: 2000 });
+    //      await this.page.waitForTimeout(200)
+    //     await this.loginBtn.click();    
+    //      await this.page.waitForTimeout(2000);
+    // }
+    async doLogin(username: string, password: string): Promise<void> {
+
+    if (!username || !password) {
+        throw new Error('Username or password is missing');
     }
+
+    console.log('Username loaded:', !!username);
+
+    await this.emailId.fill(username);
+    await this.password.fill(password);
+
+    await Promise.all([
+        this.page.waitForURL('**/route=account/account**'),
+        this.loginBtn.click()
+    ]);
+
+}
 
     async isInvalidLoginErorDisplayed() : Promise<boolean> {
         await this.loginErrorMessage.waitFor({state:'visible'});
