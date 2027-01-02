@@ -1,7 +1,7 @@
 import {test, expect} from '@playwright/test'
 // When we open web appliation - intercept the network calls and log them..
 //**/* -> Wild card pattern urls
-test('intercept and log results', async ({page}) => {
+test('@smoke intercept and log results', async ({page}) => {
     await page.route('**/*', async (route)=>{
         console.log(route.request().method(), route.request().url());
         await route.continue(); // url1 -> caputer, url2 -> capture,...
@@ -30,7 +30,7 @@ test('mock search  with fake JSON', async ({page}) => {
     await page.pause();
 })
 
-test('mock search page with fake HTML', async ({ page }) => {
+test('@smoke mock search page with fake HTML', async ({ page }) => {
 
     await page.route('**/index.php?route=product/search&search=macbook', async (route) => {
         await route.fulfill({

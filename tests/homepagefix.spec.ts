@@ -10,17 +10,17 @@ test.beforeEach(async ({loginPage}) =>{
     
 })
 
-test('home page title test', async ({homePage}) =>{
+test('@smoke home page title test', async ({homePage}) =>{
     let pageTitle = await homePage.getHomePageTitle();
     console.log('Home Page Title : ', pageTitle);
     expect(pageTitle).toBe('My Account');
 })
 
-test('logout link exist test', async ({homePage}) =>{
+test('@smoke logout link exist test', async ({homePage}) =>{
     expect(await homePage.isLogoutLinkExist()).toBeTruthy();
 })
 
-test('home page headers exist test', async ({homePage}) =>{
+test('@regression home page headers exist test', async ({homePage}) =>{
     let allHeaders = await homePage.getHomePageHeaders();
     console.log('Home Page Headers : ', allHeaders );
     expect.soft(allHeaders).toHaveLength(4);
@@ -33,18 +33,18 @@ test('home page headers exist test', async ({homePage}) =>{
 });
 
 //common featurest test :
-test('App logo exists on Home Page', async ({basePage})=>{
+test('@smoke App logo exists on Home Page', async ({basePage})=>{
     expect(await basePage.isLogoVisible()).toBeTruthy();
 })
 
-test('Search box exists on Home Page', async ({basePage})=>{
+test('@smoke Search box exists on Home Page', async ({basePage})=>{
     expect(await basePage.isSearchBoxVisible()).toBeTruthy();
 })
 
-test('Cart exists on Home Page', async ({basePage})=>{
+test('@smoke Cart exists on Home Page', async ({basePage})=>{
     expect(await basePage.isCartButtonVisible()).toBeTruthy();
 })
 
-test('Footers exists on Home Page', async ({basePage})=>{
+test('@smoke Footers exists on Home Page', async ({basePage})=>{
     expect(await basePage.getPageFootersCount()).toBe(16);
 })

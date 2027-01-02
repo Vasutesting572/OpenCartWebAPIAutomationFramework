@@ -11,7 +11,7 @@ test.beforeEach(async ({loginPage}) => {
 })
 
 //AAA - Arrange - to act -- Assert
-test('login page title test', async ({loginPage}) =>{
+test('@smoke login page title test', async ({loginPage}) =>{
     meta({priority:'P1',severity:'minor', owner:'Srinivas',story:'US101', epic:'ep300', feature:'F30',issue:'bug34'});
     // let pageTitle = await loginPage.getLoginPageTitle();
     let pageTitle = await loginPage.getPageTitle();
@@ -19,12 +19,12 @@ test('login page title test', async ({loginPage}) =>{
     await log('Login Page title : ' + pageTitle);
     expect(pageTitle).toBe('Account Login');
 })
-test('fogot password link exist test', async ({loginPage}) =>{
+test('@regression fogot password link exist test', async ({loginPage}) =>{
 meta({priority:'P1',severity:'critical', owner:'shiva',story:'US102', epic:'ep301', feature:'F31',issue:'bug35'});
     expect(await loginPage.isForgottenPwdLinkExist()).toBeTruthy();
 })
 
-test('User is able to login to app with valid credentials', async ({loginPage, homePage}) =>{
+test('@regression User is able to login to app with valid credentials', async ({loginPage, homePage}) =>{
 
     meta({priority:'P1',severity:'blocker', owner:'Radhika',story:'US102', epic:'ep301', feature:'F31',issue:'bug35'});
     await testData(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
@@ -34,8 +34,8 @@ test('User is able to login to app with valid credentials', async ({loginPage, h
     await allure.feature("Authentication");
     await allure.story("Valid Login");
     await allure.description("Verify user can login with valid credentials");
-        await allure.step("Login with valid creds", async () => {
-        await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
+    await allure.step("Login with valid creds", async () => {
+    await loginPage.doLogin(process.env.APP_USERNAME!, process.env.APP_PASSWORD!);
     });
 
     await allure.step("Verify logout link is visible", async () => {
@@ -50,12 +50,20 @@ test('User is able to login to app with valid credentials', async ({loginPage, h
     // expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
     // expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
 })
+//DD_0: using test data from fixtures: sequence run
+test(`@regression login to app with invalid credentials with fixture data`, async ({ loginPage, testData }) => {
+    for (let row of testData) {
+        await loginPage.doLogin(row.username, row.password);
+        expect(await loginPage.isInvalidLoginErorDisplayed()).toBeTruthy();
+
+    }
+});
 //pros:
 // light weight, easy to maintain/read, 3rd party lib, no license, csv files also called as flat files, fs object, good for large set of test data
 //DD_1: read csv data directly from the .csv file and loop the test method row wise
 let testCsvData = CsvHelper.readCsv('src/testdata/logindata.csv');
 for(let row of testCsvData){
-    test(`Login to app with invalid credentials with csv data - ${row.username} - ${row.password}`, async ({loginPage, homePage}) =>{
+    test(`@regression Login to app with invalid credentials with csv data - ${row.username} - ${row.password}`, async ({loginPage, homePage}) =>{
 
     meta({priority:'P2',severity:'major', owner:'Neelima',story:'US103', epic:'ep302', feature:'F32',issue:'bug35'});
     await testData(testCsvData, 'Invalid Login Data');
@@ -70,7 +78,7 @@ for(let row of testCsvData){
 //DD_2: read xlsx data directly from the excel file and loop the test method row wise
 let testExcelData = ExcelHelper.readExcel('src/testdata/opencarttestdata.xlsx', 'login');
 for(let row of testExcelData){
-    test(`Login to app with invalid credentials with excel data - ${row.username} - ${row.password}`, async ({loginPage, homePage}) =>{
+    test(`@regression Login to app with invalid credentials with excel data - ${row.username} - ${row.password}`, async ({loginPage, homePage}) =>{
 
         meta({priority:'P2',severity:'major', owner:'Neelima',story:'US103', epic:'ep302', feature:'F32',issue:'bug35'});
         await testData(testExcelData, 'Invalid Login Data');
@@ -84,7 +92,7 @@ for(let row of testExcelData){
 //DD_3: read json data directly from the json file and loop the test method row wise
 let testJsonData = JsonHelper.readJson('src/testdata/logindata.json');
 for(let row of testJsonData){
-    test(`Login to app with invalid credentials with json data - ${row.username} - ${row.password}`, async ({loginPage, homePage}) =>{
+    test(`@regression Login to app with invalid credentials with json data - ${row.username} - ${row.password}`, async ({loginPage, homePage}) =>{
 
         meta({priority:'P2',severity:'major', owner:'Neelima',story:'US103', epic:'ep302', feature:'F32',issue:'bug35'});
         await testData(testJsonData, 'Invalid Login Data');
@@ -95,18 +103,18 @@ for(let row of testJsonData){
 };
 
 //common featurest test :
-test('App logo exists on Login Page', async ({basePage})=>{
+test('@smoke App logo exists on Login Page', async ({basePage})=>{
     expect(await basePage.isLogoVisible()).toBeTruthy();
 })
 
-test('Search box exists on Login Page', async ({basePage})=>{
+test('@smoke Search box exists on Login Page', async ({basePage})=>{
     expect(await basePage.isSearchBoxVisible()).toBeTruthy();
 })
 
-test('Cart exists on Login Page', async ({basePage})=>{
+test('@smoke Cart exists on Login Page', async ({basePage})=>{
     expect(await basePage.isCartButtonVisible()).toBeTruthy();
 })
 
-test('Footers exists on Login Page', async ({basePage})=>{
+test('@smoke Footers exists on Login Page', async ({basePage})=>{
     expect(await basePage.getPageFootersCount()).toBe(16);
 })

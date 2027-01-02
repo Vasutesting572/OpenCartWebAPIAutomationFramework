@@ -10,7 +10,7 @@ test.beforeEach(async ({loginPage})=>{
 let productData = CsvHelper.readCsv('src/testdata/product.csv')
 
 for(let row of productData){
-    test(`Verify search results count - ${row.searchkey} - ${row.productname}`, async ({homePage, searchResultsPage}) => {
+    test(`@regression Verify search results count - ${row.searchkey} - ${row.productname}`, async ({homePage, searchResultsPage}) => {
     await homePage.doSearch(row.searchkey);
     let actResultCount = await searchResultsPage.getProductSearchResultsCount();
     console.log('Search Results Count is : ', actResultCount);
@@ -18,7 +18,7 @@ for(let row of productData){
 })
 }
 for(let row of productData){
-test(`Verify user is able to land on the Products page - ${row.searchkey} - ${row.productname}`, async ({homePage, searchResultsPage, page})=>{
+test(`@smoke Verify user is able to land on the Products page - ${row.searchkey} - ${row.productname}`, async ({homePage, searchResultsPage, page})=>{
     await homePage.doSearch(row.searchkey);
     await searchResultsPage.selectProduct(row.productname);
     expect(await page.title()).toBe(row.productname);
@@ -27,18 +27,18 @@ test(`Verify user is able to land on the Products page - ${row.searchkey} - ${ro
 }
 
 //common featurest test :
-test('App logo exists on Search Page', async ({basePage})=>{
+test('@smoke App logo exists on Search Page', async ({basePage})=>{
     expect(await basePage.isLogoVisible()).toBeTruthy();
 })
 
-test('Search box exists on Search Page', async ({basePage})=>{
+test('@smoke Search box exists on Search Page', async ({basePage})=>{
     expect(await basePage.isSearchBoxVisible()).toBeTruthy();
 })
 
-test('Cart exists on Search Page', async ({basePage})=>{
+test('@smoke Cart exists on Search Page', async ({basePage})=>{
     expect(await basePage.isCartButtonVisible()).toBeTruthy();
 })
 
-test('Footers exists on Search Page', async ({basePage})=>{
+test('@smoke Footers exists on Search Page', async ({basePage})=>{
     expect(await basePage.getPageFootersCount()).toBe(16);
 })

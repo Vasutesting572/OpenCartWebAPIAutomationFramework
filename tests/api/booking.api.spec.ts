@@ -18,7 +18,7 @@ test.beforeEach('generate the token', async ({ request } ) => {
     console.log('token ---> ', tokenId);
 })
 
-test('booking CRUD with token ', async ({request}) =>{
+test('@regression booking CRUD with token ', async ({request}) =>{
 
     //1 . Create a new booking : Post - no token needed:
     let bookingResonse = await request.post('https://restful-booker.herokuapp.com/booking', {

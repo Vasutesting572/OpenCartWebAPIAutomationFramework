@@ -23,7 +23,7 @@ async function createUser(apiHelper:any){
 
 // Test1 : Create a user test and verify that user by using a AAA Patern
 // POST Call -> user id -> using GET Call verify the created user id
-test('create a user test', async ({apiHelper}) =>{
+test('@regression create a user test', async ({apiHelper}) =>{
     console.log('********************************************');
     // Create a User
     let userResponse = await createUser(apiHelper);
@@ -38,7 +38,7 @@ test('create a user test', async ({apiHelper}) =>{
 // Test2 : Update a user test and verify that user by using a AAA Patern
 // POST Call -> user id -> using GET Call verify the created user id -> using PUT Call update the user info -> Using GET Call verify the updated user info
 
-test('update a user test', async ({apiHelper})=>{
+test('@regression update a user test', async ({apiHelper})=>{
     console.log('********************************************');
     //1. Create an User using PUT call
         let userResponse = await createUser(apiHelper);
@@ -68,7 +68,7 @@ test('update a user test', async ({apiHelper})=>{
 // Test3 : Delete a user test and verify that user by using a AAA Patern
 // POST Call -> user id -> using GET Call verify the created user id -> using Delete Call to delete the created user info -> Using GET Call verify the deleted user info
 
-test('delete a user test', async ({apiHelper})=>{
+test('@regression delete a user test', async ({apiHelper})=>{
     console.log('********************************************');
     //1. Create an User using PUT call
         let userResponse = await createUser(apiHelper);

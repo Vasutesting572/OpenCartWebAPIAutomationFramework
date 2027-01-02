@@ -6,13 +6,15 @@ import {LoginPage} from '../pages/LoginPage';
 import {HomePage} from '../pages/HomePage';
 import { SearchResultsPage } from '../pages/SearchResultsPage';
 import { ProductInfoPage } from '../pages/ProductInfoPage';
+import { CsvHelper } from '../utils/CsvHelper';
 
 type pageFixtrues = {
     basePage:BasePage,
     loginPage:LoginPage,
     homePage:HomePage,
     searchResultsPage:SearchResultsPage,
-    productInfoPage:ProductInfoPage
+    productInfoPage:ProductInfoPage,
+    testData: Record<string, string>[];
 }
 
 // extend the playwright test : using baseTest.extend : its look like inheritance
@@ -37,6 +39,10 @@ export let test = baseTest.extend<pageFixtrues>({
       productInfoPage : async ({page}, use) =>{
         let productInfoPage = new ProductInfoPage(page);
         await use(productInfoPage);
+    },
+    testData: async ({ }, use) => {
+        let testCSVData = CsvHelper.readCsv('src/testdata/logindata.csv');
+        await use(testCSVData);
     }
 })
 

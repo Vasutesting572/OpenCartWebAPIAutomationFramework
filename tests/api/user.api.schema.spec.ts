@@ -53,7 +53,7 @@ let ajv = new Ajv();
     "items": JSON.parse(fs.readFileSync('./src/schema/userschema.json','utf-8'))
   }
 
-test('Get an user - schema test', async ({apiHelper})=> {
+test('@smoke Get an user - schema test', async ({apiHelper})=> {
     // User JS Object :
       let userData = {
                 name:  "pw user",
@@ -78,7 +78,7 @@ test('Get an user - schema test', async ({apiHelper})=> {
     expect(isSchemaValid).toBeTruthy();
 })
 
-test('Get all users - schema test', async ({apiHelper})=> {
+test('@smoke @regression Get all users - schema test', async ({apiHelper})=> {
     // get all users
     let getUsersResponse = await apiHelper.get(endPoint, AUTH_HEADER);
     expect(getUsersResponse.status).toBe(200);

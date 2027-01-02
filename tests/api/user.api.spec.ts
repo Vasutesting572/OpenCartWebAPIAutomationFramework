@@ -29,7 +29,7 @@ let AUTH_HEADER = {
 test.describe.serial('running E2E go rest curd api tests',  () => {
 
     //GET Test
-    test('GET API - get all users ', async ({apiHelper}) =>{
+    test('@regression GET API - get all users ', async ({apiHelper}) =>{
        let response =  await apiHelper.get(endPoint, AUTH_HEADER);
         expect(response.status).toBe(200);
         expect(response.body.length).toBeGreaterThan(0);
@@ -51,7 +51,7 @@ test.describe.serial('running E2E go rest curd api tests',  () => {
     })
 
        // Update Test
-    test('PUT API -- update an user', async({apiHelper}) =>{
+    test('@regression PUT API -- update an user', async({apiHelper}) =>{
           // user javascript object
         let userData = {
             name:  "pw api user updated",
@@ -64,7 +64,7 @@ test.describe.serial('running E2E go rest curd api tests',  () => {
     })
 
     // Delete Test
-    test('DELETE API -- delete an user', async({apiHelper}) =>{
+    test('@regression DELETE API -- delete an user', async({apiHelper}) =>{
        
     let response = await apiHelper.delete(`${endPoint}/${userId}`, AUTH_HEADER );
     expect((response).status).toBe(204);
