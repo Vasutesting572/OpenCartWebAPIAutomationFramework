@@ -14,7 +14,7 @@ export class LoginPage extends BasePage{
 
     constructor(page:Page){
         super(page);
-        this.emailId = page.getByRole('textbox', { name: 'E-Mail Address' });
+        this.emailId = page.getByRole('textbox', { name: 'E-Mail Address' })
         this.password = page.getByRole('textbox', { name: 'Password' });
         this.loginBtn = page.getByRole('button', { name: 'Login' });
         this.forgottenPasswordLink = page.getByRole('link', { name: 'Forgotten Password' }).first();
@@ -36,9 +36,9 @@ export class LoginPage extends BasePage{
 
     async doLogin(username:string, password:string) : Promise<void>{
         console.log(`App User credentials : ${username} - ${password}`);
-        await this.page.waitForTimeout(1000);
-        await this.emailId.fill(username);
-        await this.password.fill(password);
+        await this.page.waitForTimeout(3000);
+        await this.emailId.fill(username, { timeout: 2000 });
+        await this.password.fill(password, { timeout: 2000 });
          await this.page.waitForTimeout(200)
         await this.loginBtn.click();    
          await this.page.waitForTimeout(2000);
