@@ -2,7 +2,7 @@ import { test, expect, request, APIResponse } from "@playwright/test";
 
 let AUTH_TOKEN = {
   Authorization:
-    "gorest_FbCR5NBz4MecLrBFXY5qr4686yBNR0wsWqkvHzJH1Xc0IwIqT",
+    "gorest_5na5Z4Z47PdvfF6e85ZZA4ohKVzbG3KMjvjoJZBOuQV4bLOCO",
 };
 test("get all users GET api test", async ({ request }) => {
   let response : APIResponse = await request.get("https://gorest.co.in/public/v2/users", {
@@ -36,7 +36,7 @@ test("create a user POST api test", async ({ request }) => {
     expect(response.status()).toBe(201);
 });
 test("get a specicific users GET api test", async ({ request }) => {
-  let response : APIResponse = await request.get("https://gorest.co.in/public/v2/users/8743054", {
+  let response : APIResponse = await request.get("https://gorest.co.in/public/v2/users/8750735", {
     headers: AUTH_TOKEN,
   });
 //   console.log(response);
@@ -56,7 +56,7 @@ test("update a user PUT api test", async ({ request }) => {
         }
         // JS Object --------->  JSON Object (serialization)
          //JSON.stringfy()
-    let response = await request.put("https://gorest.co.in/public/v2/users/8743054", {
+    let response = await request.put("https://gorest.co.in/public/v2/users/8750735", {
         headers:AUTH_TOKEN,
         data:userData
     })
@@ -74,7 +74,7 @@ test("update a user PATCH api test", async ({ request }) => {
         }
         // JS Object --------->  JSON Object (serialization)
          //JSON.stringfy()
-    let response = await request.patch("https://gorest.co.in/public/v2/users/8743054", {
+    let response = await request.patch("https://gorest.co.in/public/v2/users/8750735", {
         headers:AUTH_TOKEN,
         data:userData
     })
@@ -87,7 +87,7 @@ test("update a user PATCH api test", async ({ request }) => {
 
 test("update a user DELETE api test", async ({ request }) => {
 
-    let response = await request.delete("https://gorest.co.in/public/v2/users/8743054", {
+    let response = await request.delete("https://gorest.co.in/public/v2/users/8750735", {
         headers:AUTH_TOKEN,
     })
     console.log(response.status()); // 204

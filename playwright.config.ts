@@ -16,11 +16,12 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 2 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   // reporter: 'html',
   reporter: process.env.CI ?
   [
+    ['blob'],
     ['list'],
     ['html', {outputFolder: "reports/html-report", open:"never"}],
     ["allure-playwright",{
@@ -31,6 +32,7 @@ export default defineConfig({
   ]
   :
   [
+    ["blob", { outputDir: "blob-report" }],
     ['list'],
     ['html', {outputFolder: "reports/html-report", open:"never"}],
     ["allure-playwright",{
@@ -46,8 +48,8 @@ export default defineConfig({
     // headless:true,
     headless : !process.env.CI ? false :true,
     trace: 'on-first-retry',
-    screenshot:'on',
-    video:'on'
+    screenshot:'only-on-failure',
+    video:'retain-on-failure'
   },
 
   /* Configure projects for major browsers */

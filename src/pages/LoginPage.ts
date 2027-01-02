@@ -36,13 +36,16 @@ export class LoginPage extends BasePage{
 
     async doLogin(username:string, password:string) : Promise<void>{
         console.log(`App User credentials : ${username} - ${password}`);
+        await this.page.waitForTimeout(1000);
         await this.emailId.fill(username);
         await this.password.fill(password);
+         await this.page.waitForTimeout(200)
         await this.loginBtn.click();    
-         await this.page.waitForTimeout(3000);
+         await this.page.waitForTimeout(2000);
     }
 
     async isInvalidLoginErorDisplayed() : Promise<boolean> {
+        await this.loginErrorMessage.waitFor({state:'visible'});
         return await this.loginErrorMessage.isVisible();
     }
 }
